@@ -1,0 +1,15 @@
+{
+  "subject_name": "示例：奶奶",
+  "aliases": [],
+  "subject_status": "deceased",
+  "grantor_name": "示例：长孙 张三",
+  "grantor_relation": "grandchild",
+  "consent_basis": "heir_authorization",
+  "consent_doc": "authorization.txt",
+  "purpose": "memorial",
+  "signed_at": "2026-12-23",
+  "statement": "全体第一顺序继承人一致同意，使用奶奶生前录音制作家庭内部纪念声音，仅限家人自用，不作对外冒充或商业用途。",
+  "ai_disclosure_ack": true,
+  "no_impersonation_ack": true,
+  "notes": "仅限家人内部使用"
+}

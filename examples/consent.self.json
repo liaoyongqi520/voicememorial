@@ -1,0 +1,13 @@
+{
+  "subject_name": "示例：我自己",
+  "subject_status": "living",
+  "grantor_name": "示例：我自己",
+  "grantor_relation": "self",
+  "consent_basis": "self_recorded",
+  "purpose": "creator_voice",
+  "signed_at": "2026-12-23",
+  "statement": "本人自愿授权使用本人录音克隆本人的声音，用于本人视频配音。",
+  "ai_disclosure_ack": true,
+  "no_impersonation_ack": true,
+  "notes": ""
+}
