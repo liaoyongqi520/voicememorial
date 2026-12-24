@@ -38,7 +38,7 @@ def synth(voice, text: str, timeout: int = 300) -> bytes:
             data = r.read()
     except Exception as e:
         raise RuntimeError(
-            f"TTS 推理失败（先启动 GPT-SoVITS：双击 D:\\GPT-SoVITS\\start_api.bat）：{e}"
+            f"TTS 推理失败（请先启动 GPT-SoVITS 推理 API：api_v2.py -a 127.0.0.1 -p 9880）：{e}"
         ) from e
     if not data[:4] == b"RIFF":
         raise RuntimeError("TTS 返回的不是 wav：" + data[:120].decode("utf-8", "ignore"))

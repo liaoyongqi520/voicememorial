@@ -1,5 +1,7 @@
 # VoiceMemorial（声音纪念）
 
+> 一个本地运行、授权优先的「AI 声音纪念 / 陪伴」服务：用 GPT-SoVITS 还原**已获授权**的声音，在大模型对话里听见熟悉的人说话。技术可以不设门槛，但底线必须写进代码。
+
 用 [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) 克隆**已获本人或直系亲属授权**的声音，接入任意 OpenAI 兼容大模型（DeepSeek / 豆包方舟 / 通义 / Ollama），做成一个本地运行的「AI 声音纪念 / 陪伴」Web 与 API 服务。
 
 > 合规优先：这不是一个"随便克隆谁"的工具。**在世者仅限本人授权；已故者需直系亲属授权并附说明文件；公众人物/角色禁入；所有输出标注 "AI 合成"。** 详见 [docs/伦理与合规.md](docs/伦理与合规.md)。
@@ -30,8 +32,8 @@ voicememorial (FastAPI :8765)
 
 ### 1. 先备好 GPT-SoVITS
 
-- 本机已部署：`D:\GPT-SoVITS`（见 `D:\GPT-SoVITS\README_使用说明.md`）
-- 启动推理 API：双击 `D:\GPT-SoVITS\start_api.bat`（或 `python api_v2.py -a 127.0.0.1 -p 9880 -c GPT_SoVITS/configs/tts_infer.yaml`），等约 1 分钟加载完成
+- 按 [GPT-SoVITS 官方文档](https://github.com/RVC-Boss/GPT-SoVITS) 部署一份能跑推理的本地环境，假设装在 `GPT-SoVITS/` 目录
+- 启动推理 API：双击其 `start_api.bat`，或在该目录执行 `python api_v2.py -a 127.0.0.1 -p 9880 -c GPT_SoVITS/configs/tts_infer.yaml`，等约 1 分钟加载完成
 - 4GB 显存建议只开这个服务；跑不动就用 CPU 或换 v2 底模
 
 ### 2. 配环境
@@ -60,7 +62,7 @@ python scripts\register_voice.py --id grandma --name "奶奶" ^
   --consent voice_samples\consent.grandma.json --persona "说话慢，爱叫囡囡"
 ```
 
-录音要求：安静环境、10~15 秒清晰单一说话人、不要特效/配乐，参考文本必须与录音逐字一致。
+录音要求：安静环境、3~10 秒（建议 5~8 秒）清晰单一说话人、不要特效/配乐、首尾不要长段留白，参考文本必须与录音逐字一致（标点可忽略，字不能错）。
 已故亲人授权参考 `examples/consent.deceased.json` + `examples/authorization.txt`（授权人签名、注明日期，文件与 consent.json 放同一目录）。
 
 ### 5. 启动服务
@@ -116,6 +118,38 @@ voicememorial/
 ├─ tests/test_consent.py
 └─ data/                # 声音、输出音频（已 .gitignore，不入库）
 ```
+
+## 常见问题
+
+**Q：没有独立显卡能跑吗？**
+可以，GPT-SoVITS 支持 CPU 推理，只是慢；4GB 显存足够跑 v2Pro 推理（训练/微调建议 6GB 以上或走云端）。
+
+**Q：克隆出来不像、没有感情？**
+零样本克隆只靠几秒参考音频，音色接近但语气平淡是正常的。想更像，用同一人的 1~5 分钟干净录音微调 GPT + SoVITS 两个模块（社区有现成脚本），再把人设提示词和语速调到贴近本人的说话习惯。
+
+**Q：能把豆包 / 微信 / 剪映里的声音换成克隆声音吗？**
+不能，本项目也不提供这种做法：修改第三方 App 的语音资源属于篡改软件、违反用户协议。本项目的做法是让大模型负责「说什么」、GPT-SoVITS 负责「用谁的声音说」，用你自己的界面播放。
+
+**Q：生成音频音量偏小或语速慢？**
+GPT-SoVITS 直出电平偏低，接入时可统一做响度归一；语速用 `--speed 1.1~1.25` 或 `speed_factor` 调整。
+
+**Q：能部署到公网给所有人用吗？**
+不建议。声音是生物识别信息，请只在本机或可信的内网使用；确需对外提供服务时，必须保留授权校验、AI 标识与访问控制，并遵守当地法律与平台规则。
+
+## 运行测试
+
+```bash
+python tests/test_consent.py   # 8 项授权校验用例，全部通过才说明底线逻辑没被改坏
+```
+
+## 免责声明
+
+本项目仅提供技术实现与合规框架，不构成法律意见。使用者应确保已取得声音权利人的合法授权，并对生成内容依法标注 AI 合成、承担相应责任。禁止用于冒充他人、诈骗、骚扰、造谣或侵犯他人声音权益的任何用途。
+
+## 致谢
+
+- [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)：少样本声音克隆与推理
+- 所有在「技术能做什么」与「应不应该做」之间选择后者的开发者
 
 ## 许可
 
