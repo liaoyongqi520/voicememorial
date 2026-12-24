@@ -1,6 +1,6 @@
 # VoiceMemorial（声音纪念）
 
-> **用 AI 生成前任、挚友、离去亲人的声音，陪自己说说话**——但每一位都必须经本人或直系亲属授权。GPT-SoVITS 声音克隆 + 任意 OpenAI 兼容大模型，本地运行，AI 合成全程标识。
+> **利用 AI 生成前任、挚友和去世亲属的声音，来陪伴自己**——每一位都须经本人或直系亲属授权。GPT-SoVITS 声音克隆 + 任意 OpenAI 兼容大模型，本地运行，AI 合成全程标识。
 
 用 [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) 克隆**已获本人或直系亲属授权**的声音，接入任意 OpenAI 兼容大模型（DeepSeek / 豆包方舟 / 通义 / Ollama），做成一个本地运行的「AI 声音纪念 / 陪伴」Web 与 API 服务。
 
